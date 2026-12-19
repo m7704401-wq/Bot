@@ -46,7 +46,6 @@ if (!fs.existsSync(SESSIONS_DIR)) fs.mkdirSync(SESSIONS_DIR, { recursive: true }
 
 function isAdmin(id) { return Number(id) === ADMIN_ID; }
 
-// ✅ تهيئة البوت مع دعم IPv4
 const bot = new TelegramBot(BOT_TOKEN, {
   polling: true,
   request: {
@@ -256,7 +255,7 @@ const COUNTRY_CODES = new Set([
   '260','261','262','263','264','265','266','267','268','269',
   '290','291','297','298','299',
   '350','351','352','353','354','355','356','357','358','359',
- 370','371','372','373','374','375','376','377','378','379',
+  '370','371','372','373','374','375','376','377','378','379',
   '380','381','382','383','385','386','387','389',
   '420','421','423','500','501','502','503','504','505','506','507','508','509',
   '590','591','592','593','594','595','596','597','598','599',
@@ -594,13 +593,4 @@ async function adminKickUser(chatId, targetUserId) {
 }
 
 // ─── WhatsApp via Baileys ─────────────────────────────────────────────────────
-async function startSession(userId, chatId, method, phoneNumber) {
-  const state = getState(userId);
-  state.userId = userId;
-  await destroyClient(state);
-
-  state.method = method; state.status = 'connecting';
-  state.pairingRequested = false; state.pairingCode = null;
-  state.chatId = chatId; state.lastError = null;
-
-  try
+async
